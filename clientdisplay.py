@@ -109,14 +109,14 @@ class ClientDisplay:
             "Calendar": [self.modules['Weekly Calendar']],
             "NFL": [self.modules['NFL']],
             "Weather": [self.modules['Current Weather'], self.modules['Hourly Weather'], self.modules['Forecast Weather']],
-            "AQI": [self.modules['Uptime']],
-            "Events": [self.modules['Uptime']],
-            "Track": [self.modules['Uptime']],
-            "MLB": [self.modules['Uptime']],
-            "Moon": [self.modules['Uptime']],
-            "Calendar": [self.modules['Uptime']],
-            "NFL": [self.modules['Uptime']],
-            "Weather": [self.modules['Uptime']]
+            "AQI-Server": [self.modules['Uptime']],
+            "Events-Server": [self.modules['Uptime']],
+            "Track-Server": [self.modules['Uptime']],
+            "MLB-Server": [self.modules['Uptime']],
+            "Moon-Server": [self.modules['Uptime']],
+            "Calendar-Server": [self.modules['Uptime']],
+            "NFL-Server": [self.modules['Uptime']],
+            "Weather-Server": [self.modules['Uptime']]
         }
 
     def fetch_initial_state(self) -> None:
@@ -144,7 +144,7 @@ class ClientDisplay:
         """
         server_update = {}
         for key in self.uptime_keys:
-            response = requests.get(f"{Config['API_URL']}/{key}/server")
+            response = requests.get(f"{Config['API_URL']}/{key}")
             if response.status_code == 200:
                 initial_state = response.json()
                 if initial_state is not None and 'updated' in initial_state:
