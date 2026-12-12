@@ -1,9 +1,9 @@
 - Page: Clock
   Time: 5
   Frames: 5
-- Page: WiFi
-  Time: 5
-  Frames: 1
+# - Page: WiFi
+#   Time: 5
+#   Frames: 1
 - Page: Weekly Calendar
   Time: 5
   Frames: 1
@@ -22,6 +22,9 @@
 - Page: Moon Display
   Time: 5
   Frames: 5
+- Page: MLB
+  Time: 5
+  Frames: 1
 - Page: NFL
   Time: 6
   Frames: 3
