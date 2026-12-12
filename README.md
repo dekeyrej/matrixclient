@@ -47,6 +47,7 @@ Via SSE stream, matrixclient responds to the following commands:
 - source venv/bin/activate
 - pip install -r requirements.txt
 - pip install git+https://github.com/hzeller/rpi-rgb-led-matrix
+- pip install git+https://github.com/hzeller/rpi-rgb-led-matrix
 
 *Setup the execution environment*
 - copy sample_mc.sh mc.sh and edit 'DIR' for your current directory
@@ -64,5 +65,4 @@ Via SSE stream, matrixclient responds to the following commands:
 - after successfully testing via mc.sh
 - copy sample_matrix.service matrix.service and edit ExecStart to point to full path of mc.sh
 - copy matrix.service to /etc/systemd/system
-- sudo systemctl enable matrix
-- sudo systemctl start matrix
+- sudo systemctl enable matrix --now
