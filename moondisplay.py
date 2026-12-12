@@ -18,18 +18,11 @@ import arrow
 
 from PIL import Image, ImageFont, ImageDraw
 from rgbleddisplay import RGBLEDDisplay
-import sys
-import os
-sys.path.append(os.path.abspath(os.path.dirname(__file__) + '/rpi-rgb-led-matrix/bindings/python'))
 
 class MoonDisplay(RGBLEDDisplay):
     def __init__(self, matrix=None, twelve=True):
         super().__init__(matrix=matrix)
-        if matrix is not None:
-            from rgbmatrix import RGBMatrix
-            self.matrix = True
-        else:
-            self.matrix = False
+        self.matrix = True if matrix is not None else False
         self.type = 'Moon'
         self.smfont  = ImageFont.load(r'fonts/helvR10.pil')
         self.sm2font = ImageFont.load(r'fonts/6x10.pil')

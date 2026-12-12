@@ -5,20 +5,11 @@ from PIL import Image, ImageFont, ImageDraw
 import textwrap
 from rgbleddisplay import RGBLEDDisplay
 import logging
-import sys
-import os
-sys.path.append(os.path.abspath(os.path.dirname(__file__) + '/rpi-rgb-led-matrix/bindings/python'))
-# from rgbmatrix import RGBMatrix
 
 class NFLDisplay(RGBLEDDisplay):
     def __init__(self, matrix=None, team='', strict=False):
         super().__init__(matrix=matrix)
-        if matrix is not None:
-            from rgbmatrix import RGBMatrix
-            self.matrix = True
-        else:
-            self.matrix = False
-        # self.dba = dba
+        self.matrix = True if matrix is not None else False
         self.type = 'NFL'
         self.currentGame = 0
         self.gameCount = 0

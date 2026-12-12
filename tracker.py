@@ -3,18 +3,10 @@ from PIL import Image, ImageFont, ImageDraw
 from rgbleddisplay import RGBLEDDisplay
 import logging
 
-import sys
-import os
-sys.path.append(os.path.abspath(os.path.dirname(__file__) + '/rpi-rgb-led-matrix/bindings/python'))
-
 class GarminDisplay(RGBLEDDisplay):
     def __init__(self, matrix=None):
         super().__init__(matrix=matrix)
-        if matrix is not None:
-            from rgbmatrix import RGBMatrix
-            self.matrix = True
-        else:
-            self.matrix = False
+        self.matrix = True if matrix is not None else False
         self.type = 'Track'
         self.font    = ImageFont.load(r'fonts/5x7.pil')
         self.smfont  = ImageFont.load(r'fonts/4x6.pil')

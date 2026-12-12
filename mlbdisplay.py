@@ -2,10 +2,6 @@ import arrow
 from PIL import Image, ImageFont, ImageDraw
 from rgbleddisplay import RGBLEDDisplay
 import logging
-import sys
-import os
-sys.path.append(os.path.abspath(os.path.dirname(__file__) + '/rpi-rgb-led-matrix/bindings/python'))
-# from rgbmatrix import RGBMatrix
 from team_colors import TeamColors
 import textwrap
 
@@ -53,11 +49,7 @@ class MLBDisplay(RGBLEDDisplay):
 
     def __init__(self, matrix=None, team='', strict=False):
         super().__init__(matrix=matrix)
-        if matrix is not None:
-            from rgbmatrix import RGBMatrix
-            self.matrix = True
-        else:
-            self.matrix = False
+        self.matrix = True if matrix is not None else False
         self.type = 'MLB'
         self.TEAM = team
         self.strict = strict

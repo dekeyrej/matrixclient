@@ -2,28 +2,14 @@ from PIL import Image, ImageFont, ImageDraw
 from rgbleddisplay import RGBLEDDisplay
 import logging
 
-import sys
-import os
-sys.path.append(os.path.abspath(os.path.dirname(__file__) + '/rpi-rgb-led-matrix/bindings/python'))
-
 class ForecastWeather(RGBLEDDisplay):
     def __init__(self, matrix=None):
         super().__init__(matrix=matrix)
-        if matrix is not None:
-            from rgbmatrix import RGBMatrix
-            self.matrix = True
-        else:
-            self.matrix = False
-        # self.event = 'weather_event'
-        # self.no_event = 'no_weather_event'
-        # self.values = None
+        self.matrix = True if matrix is not None else False
         self.type = 'Weather'
         self.font = ImageFont.load(r'fonts/5x7.pil')
         self.weatherfont = ImageFont.truetype(r'fonts/owfont-regular.ttf', 24)
         self.icon = None
-        
-    # def update(self,data):
-    #     self.values = data["forecast"]
 
     def display(self):
         if self.data_dirty:

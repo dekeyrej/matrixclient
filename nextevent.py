@@ -3,25 +3,15 @@ import json
 import arrow
 from rgbleddisplay import RGBLEDDisplay
 import logging
-import sys
-import os
-sys.path.append(os.path.abspath(os.path.dirname(__file__) + '/rpi-rgb-led-matrix/bindings/python'))
 
 class NextEvent(RGBLEDDisplay):
     def __init__(self, matrix=None):
         super().__init__(matrix=matrix)
-        if matrix is not None:
-            from rgbmatrix import RGBMatrix
-            self.matrix = True
-        else:
-            self.matrix = False
+        self.matrix = True if matrix is not None else False
         self.font    = ImageFont.load(r'fonts/7x13B.pil')
         self.line = list(("","","",""))
         self.icon = None
         self.type = 'Events'
-        # f = open("events.txt")
-        # self.events = json.loads(f.read())
-        # f.close()
         
     def display(self):
         if self.data_dirty:

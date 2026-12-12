@@ -8,10 +8,7 @@ class WiFi(RGBLEDDisplay):
 
     def __init__(self, matrix, connect_str):
         super().__init__(matrix=matrix)
-        if matrix is not None:
-            self.matrix = True
-        else:
-            self.matrix = False
+        self.matrix = True if matrix is not None else False
         self.type = 'WiFi'
         self.qrcode = self.generate_qrcode(connect_str)
 

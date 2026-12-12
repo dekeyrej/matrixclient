@@ -30,21 +30,23 @@ Via SSE stream, matrixclient responds to the following commands:
 ## Setup
 
 *Prerequisites*
+- sudo apt-get install python-dev-is-python3 python3-pil cython3
 
-*Install rpi-rgb-led-matrix*
-- clone it from https://github.com/hzeller/rpi-rgb-led-matrix.git
-- cd rpi-rgb-led-matrix ; run make
-- cd bindings/python and sudo make install
+*~~Install rpi-rgb-led-matrix~~*
+- ~~clone it from https://github.com/hzeller/rpi-rgb-led-matrix.git ~~
+- ~~cd rpi-rgb-led-matrix ; run make~~
+- ~~cd bindings/python and sudo make install~~
 
 *Clone the repo*
 - clone repositiory someplace 'suitable'
 
 *Setup the python environment*
 - cd to matrixclient
-- link rpi-rgb-led-matrix here
+- ~~link rpi-rgb-led-matrix here~~
 - python3 -m venv venv
 - source venv/bin/activate
 - pip install -r requirements.txt
+- pip install git+https://github.com/hzeller/rpi-rgb-led-matrix
 
 *Setup the execution environment*
 - copy sample_mc.sh mc.sh and edit 'DIR' for your current directory
@@ -52,7 +54,7 @@ Via SSE stream, matrixclient responds to the following commands:
 - chmod 777 static/
 
 *Setup your configuration/secrets*
-- copy sample_config.py to config.json
+- copy sample_config.py to config.py
 - edit with your values
 
 *Test the setup*

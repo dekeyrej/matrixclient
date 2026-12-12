@@ -3,19 +3,12 @@ import arrow
 from PIL import Image, ImageFont, ImageDraw
 import textwrap
 from plain_pages.displaypage import DisplayPage
-import sys
-import os
-sys.path.append(os.path.abspath(os.path.dirname(__file__) + '../rpi-rgb-led-matrix/bindings/python'))
 
 class WorldCupDisplay(DisplayPage):
     
     def __init__(self,matrix=None):
         super().__init__(matrix)
-        if matrix is not None:
-            from rgbmatrix import RGBMatrix
-            self.matrix = True
-        else:
-            self.matrix = False
+        self.matrix = True if matrix is not None else False
         self.currentGame = -1
         self.gameCount = 0
         self.last = 0

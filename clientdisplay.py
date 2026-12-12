@@ -199,9 +199,9 @@ class ClientDisplay:
                 module.display()
             logging.info(f"Update for {updatetype} received:") 
             logging.debug(f"Update received: {update}")
-        # elif updatetype in self.uptime_keys:
-        #     self.modules['Uptime'].update(update)
-        #     self.modules['Uptime'].display()
+        elif updatetype in self.uptime_keys:
+            self.modules['Uptime'].update(update)
+            self.modules['Uptime'].display()
         elif updatetype == "webcontrol":
             logging.info(f"Web control command ({update.get('command')}) received.")
             self.handle_webcontrol(update.get('command'))
